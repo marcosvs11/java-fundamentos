@@ -17,5 +17,6 @@ public class AssociacaoTest {
         professor.setSeminarios(seminariosProfessor1);
         estudante1.setSeminario(seminario1);
         professor.imprime();
+
     }
 }
