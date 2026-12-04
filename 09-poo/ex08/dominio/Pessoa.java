@@ -15,7 +15,7 @@ public abstract class Pessoa {
         idade++;
     }
 
-    public void imprimePessoa() {
+    public void imprime() {
         System.out.println("Nome: " + getNome());
         System.out.println("Idade: " + getIdade());
         System.out.println("Sexo: " + getSexo());

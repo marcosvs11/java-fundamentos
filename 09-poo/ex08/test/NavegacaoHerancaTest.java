@@ -11,10 +11,8 @@ public class NavegacaoHerancaTest {
         Aluno aluno1 = new Aluno("Neymar", 16, 'M', 111, "Educação Física");
         Bolsista bolsista1 = new Bolsista("Marcos", 19, 'M', 1212, "Engenharia de Software", 700);
 
-        bolsista1.imprimeBolsista();
-        bolsista1.pagarMensalidade();
-
-        aluno1.imprimeAluno();
-        aluno1.pagarMensalidade();
+        aluno1.imprime();
+        System.out.println("---------------");
+        bolsista1.imprime();
     }
 }

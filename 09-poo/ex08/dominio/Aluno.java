@@ -18,11 +18,10 @@ public class Aluno extends Pessoa {
     public void emitirComprovante() {
         System.out.println("Comprovante emitido");
     }
-
-    public void imprimeAluno() {
-        System.out.println("====ALUNO(A)====");
-        imprimePessoa();
-        System.out.println("N° matrícula: " + getMatricula());
+    @Override
+    public void imprime() {
+        super.imprime();
+        System.out.println("N°matrícula: " + getMatricula());
         System.out.println("Curso: " + getCurso());
     }
 

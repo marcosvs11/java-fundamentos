@@ -1,9 +1,9 @@
 package ex08.dominio;
 
 public class Bolsista extends Aluno {
-    private int bolsa;
+    private double bolsa;
 
-    public Bolsista(String nome, int idade, char sexo, int matricula, String curso, int bolsa) {
+    public Bolsista(String nome, int idade, char sexo, int matricula, String curso, double bolsa) {
         super(nome, idade, sexo, matricula, curso);
         this.bolsa = bolsa;
     }
@@ -18,17 +18,17 @@ public class Bolsista extends Aluno {
         emitirComprovante();
     }
 
-    public void imprimeBolsista() {
-        System.out.println("====BOLSISTA====");
-        imprimeAluno();
-        System.out.println("Bolsa: " + getBolsa());
+    @Override
+    public void imprime() {
+        super.imprime();
+        System.out.printf("Bolsa: R$%.2f \n", getBolsa());
     }
 
-    public int getBolsa() {
+    public double getBolsa() {
         return bolsa;
     }
 
-    public void setBolsa(int bolsa) {
+    public void setBolsa(double bolsa) {
         this.bolsa = bolsa;
     }
 }
