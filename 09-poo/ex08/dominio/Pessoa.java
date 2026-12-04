@@ -1,9 +1,9 @@
 package ex08.dominio;
 
 public abstract class Pessoa {
-    private String nome;
-    private int idade;
-    private char sexo;
+    protected String nome;
+    protected int idade;
+    protected char sexo;
 
     public Pessoa(String nome, int idade, char sexo) {
         this.nome = nome;

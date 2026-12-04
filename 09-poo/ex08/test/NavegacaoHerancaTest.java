@@ -14,5 +14,9 @@ public class NavegacaoHerancaTest {
         aluno1.imprime();
         System.out.println("---------------");
         bolsista1.imprime();
+
+        // System.out.println(bolsista1.nome);
+        // essa linha não funciona, pois o está classe está em outro pacote e por isso o nome fica indisponível
+        // obs: pode funcionar se for uma subclasse de 'Pessoa' e fora do método estático
     }
 }

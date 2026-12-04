@@ -14,7 +14,9 @@ public class Bolsista extends Aluno {
 
     @Override
     public void pagarMensalidade() {
-        System.out.println("Mensalidade gratuita");
+        // utilização da variável 'nome' como se fosse declarada nesta classe.
+        // isso acontece pois ela foi declarada como 'protected', permitindo acesso a esta variavel para qualquer subclasse, desde que esteja no mesmo pacote
+        System.out.println("Mensalidade gratuita - Bolsista " + this.nome);
         emitirComprovante();
     }
 
