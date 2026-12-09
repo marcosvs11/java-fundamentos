@@ -2,24 +2,22 @@ package ex10.dominio;
 
 public class Cliente {
     private String nome;
-    private String tipo;
-    // Tipagem de String feito na mão e jeito "feio" sem enumeração
-    public static final String PESSOA_FISICA = "PESSOA_FISICA";
-    public static final String PESSOA_JURIDICA = "PESSOA_JURIDICA";
+    private TipoCliente tipoCliente;
+    private TipoPagamento tipoPagamento;
 
-    public Cliente(String nome, String tipo) {
-        if (!tipo.equals("PESSOA_FISICA") && (!tipo.equals("PESSOA_JURIDICA"))) {
-            return;
-        }
+    public Cliente(String nome, TipoCliente tipoCliente, TipoPagamento tipoPagamento) {
         this.nome = nome;
-        this.tipo = tipo;
+        this.tipoCliente = tipoCliente;
+        this.tipoPagamento = tipoPagamento;
     }
 
     @Override
     public String toString() {
         return "Cliente{" +
             "nome='" + nome + '\'' +
-            ", tipo='" + tipo + '\'' +
+            ", tipoCliente=" + tipoCliente.NOME_RELATORIO +
+            ", tipoClienteNum=" + tipoCliente.VALOR +
+            ", tipoPagamento=" + tipoPagamento +
             '}';
     }
 
@@ -31,11 +29,20 @@ public class Cliente {
         this.nome = nome;
     }
 
-    public String getTipo() {
-        return tipo;
+    public TipoCliente getTipoCliente() {
+        return tipoCliente;
     }
 
-    public void setTipo(String tipo) {
-        this.tipo = tipo;
+    public void setTipoCliente(TipoCliente tipoCliente) {
+        this.tipoCliente = tipoCliente;
     }
+
+    public TipoPagamento getTipoPagamento() {
+        return tipoPagamento;
+    }
+
+    public void setTipoPagamento(TipoPagamento tipoPagamento) {
+        this.tipoPagamento = tipoPagamento;
+    }
+
 }
