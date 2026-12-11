@@ -1,9 +1,9 @@
 package ex11.dominio;
 
 public abstract class Animal {
-    private double peso;
-    private int idade;
-    private String membros;
+    protected double peso;
+    protected int idade;
+    protected String membros;
 
     public Animal(double peso, int idade, String membros) {
         this.peso = peso;
@@ -20,8 +20,17 @@ public abstract class Animal {
     }
 
     public abstract void locomover();
+
     public abstract void alimentar();
+
     public abstract void emitirSom();
+
+    public void imprime() {
+        locomover();
+        alimentar();
+        emitirSom();
+        System.out.println("============================");
+    }
 
     public double getPeso() {
         return peso;

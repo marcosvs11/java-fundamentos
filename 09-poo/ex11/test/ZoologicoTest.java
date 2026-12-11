@@ -1,38 +1,34 @@
 package ex11.test;
 
-import ex11.dominio.Ave;
-import ex11.dominio.Mamifero;
-import ex11.dominio.Peixe;
-import ex11.dominio.Reptil;
-
-import java.nio.channels.ReadPendingException;
+import ex11.dominio.AraraAzul;
+import ex11.dominio.Cachorro;
+import ex11.dominio.Goldfish;
+import ex11.dominio.Tartaruga;
 
 public class ZoologicoTest {
     static void main(String[] args) {
-        Mamifero cachorro = new Mamifero(8.6, 3, "Patas, rabo e fucinho", "Loiro");
-        cachorro.alimentar();
-        cachorro.emitirSom();
-        cachorro.locomover();
-        System.out.println(cachorro);
-        System.out.println("===============");
-        Reptil cobra = new Reptil(10.5, 5, "Cabeça, tronco e cauda", "Marrom");
-        cobra.alimentar();
-        cobra.emitirSom();
-        cobra.locomover();
-        System.out.println(cobra);
-        System.out.println("===============");
-        Peixe piranha = new Peixe(3.58, 2, "Cabeça, escama, pedúnculo caudal e nadadeira", "Azul Marinho");
-        piranha.alimentar();
-        piranha.emitirSom();
-        piranha.locomover();
-        piranha.soltarBolha();
-        System.out.println(piranha);
-        System.out.println("===============");
-        Ave araraAzul = new Ave(12.2, 6, "Asas, pernas, pés, bico, cauda", "Azul");
-        araraAzul.alimentar();
-        araraAzul.emitirSom();
-        araraAzul.locomover();
-        araraAzul.fazerNinho();
+        Cachorro shitzu = new Cachorro(8, 3, "quatro patas, cabeça, corpo e rabo", "Loiro");
+        System.out.println(shitzu);
+        shitzu.abanarRabo();
+        shitzu.abanarRabo(true);
+        shitzu.abanarRabo(false);
+        shitzu.abanarRabo("bonito");
+        shitzu.abanarRabo("feio");
+        shitzu.abanarRabo("amigável");
+        shitzu.abanarRabo(17, 30);
+        shitzu.abanarRabo(25, 30);
+        shitzu.abanarRabo(17, 60);
+        shitzu.abanarRabo(6, 15);
+        shitzu.abanarRabo(0, 27);
+        shitzu.imprime();
+        Tartaruga tartaruga = new Tartaruga(20, 5, "Patas, casco, cabeça e corpo", "Verde musgo");
+        System.out.println(tartaruga);
+        tartaruga.imprime();
+        Goldfish goldfish = new Goldfish(5, 1, "Cauda, nadadeiras, cabeça e corpo", "Branco com laranja");
+        System.out.println(goldfish);
+        goldfish.imprime();
+        AraraAzul araraAzul = new AraraAzul(15, 9, "Asas, bico, patas, cabeça e corpo", "Azul");
         System.out.println(araraAzul);
+        araraAzul.imprime();
     }
 }
