@@ -2,7 +2,7 @@
 
 Repositório de aprendizagem em Java. Aqui registro exercícios, anotações e pequenas experiências organizadas por assunto. O objetivo é construir fundamentos e autonomia gradualmente, com interesse atual em desenvolvimento backend.
 
-Concluí as aulas e os exercícios previstos de Java Básico. O próximo conteúdo principal é Programação Orientada a Objetos (POO), pelo Curso em Vídeo. Concluir um curso registra o percurso de estudo; não significa dominar automaticamente cada assunto.
+Concluí os estudos introdutórios de Java e POO. Para conhecer minha prática, veja a [simulação de luta por rounds](09-poo/ex04/Luta.java) e o [índice de exercícios de POO](09-poo/README.md). Vou continuar pela Maratona Java do DevDojo.
 
 ## Como estudo
 
@@ -22,18 +22,19 @@ As pastas seguem a sequência que construí durante os estudos. Os nomes abaixo 
 
 | Pasta | Conteúdo |
 | --- | --- |
-| `01-primeiros-passos` | JDK, compilação, execução e primeiros programas |
-| `02-variaveis` | Tipos, variáveis e entrada de dados |
-| `03-operadores-aritmeticos` | Operações, cálculos e classe `Math` |
-| `04-operadores-logicos-e-relacionais` | Comparações, lógica booleana e operador ternário |
-| `05-estruturas-condicionais` | `if`, `else`, `switch` e validações |
-| `06-estruturas-repetições` | `for`, `while`, `do-while`, contadores e acumuladores |
-| `07-vetores` | Arrays, percursos e `ArrayList` |
-| `08-métodos` | Parâmetros, retorno e decomposição de problemas |
+| [01-primeiros-passos](01-primeiros-passos/README.md) | JDK, compilação, execução e primeiros programas |
+| [02-variaveis](02-variaveis/README.md) | Tipos, variáveis e entrada de dados |
+| [03-operadores-aritmeticos](03-operadores-aritmeticos/README.md) | Operações, cálculos e classe `Math` |
+| [04-operadores-logicos-e-relacionais](04-operadores-logicos-e-relacionais/README.md) | Comparações, lógica booleana e operador ternário |
+| [05-estruturas-condicionais](05-estruturas-condicionais/README.md) | `if`, `else`, `switch` e validações |
+| [06-estruturas-repetições](06-estruturas-repetições/README.md) | `for`, `while`, `do-while`, contadores e acumuladores |
+| [07-vetores](07-vetores/README.md) | Arrays, percursos e `ArrayList` |
+| [08-métodos](08-métodos/README.md) | Parâmetros, retorno e decomposição de problemas |
+| [09-poo](09-poo/README.md) | Objetos, associações, herança, interfaces e polimorfismo |
 
 Os arquivos de cada assunto ficam na pasta correspondente. Não mantenho uma sequência paralela de pastas por plataforma; registro a origem do exercício no README do assunto. Assim, materiais do Curso em Vídeo, Codédex, DIO e exercícios autorais podem praticar o mesmo tema juntos.
 
-Novas pastas serão criadas quando eu começar um conteúdo e tiver material para registrar. POO é o próximo assunto. Coleções, exceções, arquivos, testes e ferramentas de build serão organizados conforme avançarem os estudos, sem criar pastas vazias para uma trilha distante.
+Ao estudar uma aula do DevDojo sobre um tema existente, registro a referência e a prática no tópico correspondente. Abro uma nova pasta quando houver exercícios de um assunto novo, como coleções com Set e Map.
 
 ## Ambiente e execução
 
@@ -59,7 +60,7 @@ javac -d out 05-estruturas-condicionais/ParOuImpar.java
 java -cp out ParOuImpar
 ```
 
-O diretório `out` contém arquivos gerados e não deve ser versionado. Exercícios com mais de uma classe ou dependências precisam de instruções próprias quando essa necessidade surgir.
+O diretório `out` contém arquivos gerados e não deve ser versionado. Para exemplos com pacotes, siga as [instruções da simulação de luta](09-poo/README.md).
 
 ## Padrões de organização
 
@@ -75,9 +76,10 @@ O diretório `out` contém arquivos gerados e não deve ser versionado. Exercíc
 | Referência | Uso |
 | --- | --- |
 | [Curso em Vídeo: Java Básico](https://www.cursoemvideo.com/curso/java-basico/) | Trilha principal concluída para os fundamentos |
-| [Curso em Vídeo: Java POO](https://www.cursoemvideo.com/curso/java-poo/) | Próxima trilha principal |
+| [Curso em Vídeo: Java POO](https://www.cursoemvideo.com/curso/java-poo/) | Fundamentos de POO praticados |
 | [Codédex: Java](https://www.codedex.io/java) | Exercícios e explicações complementares |
 | [DIO](https://www.dio.me/) | Cursos e conteúdos complementares de Java |
+| [DevDojo: Maratona Java](https://github.com/devdojobr/maratona-java-virado-no-jiraya) | Continuidade planejada por assunto |
 | [Dev.java](https://dev.java/learn/) | Documentação e tutoriais oficiais da linguagem |
 
 Usarei um curso principal e fontes complementares conforme a necessidade, sem tentar concluir várias trilhas equivalentes ao mesmo tempo. As partes de interface gráfica podem ser retomadas mais tarde; o foco atual é linguagem, POO e programas de terminal.

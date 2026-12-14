@@ -48,5 +48,5 @@ Praticar o armazenamento e o percurso de valores em arrays, a busca e a ordenaç
 ## Referências utilizadas
 
 - Curso em Vídeo — Java Básico, informado como curso principal de estudo. Não foi registrado o número da aula correspondente a esta pasta.
-- Sequência de seis exercícios sobre arrays e `ArrayList` apresentada e desenvolvida nesta conversa com auxílio de IA para esclarecimentos e validação.
-- Discussões e testes registrados nesta conversa: percurso, paridade, inicialização de maior e menor, busca com repetições, ordenação, busca binária, operações com cidades e análise de lista numérica, incluindo o caso vazio.
+- Sequência de seis exercícios sobre arrays e `ArrayList` desenvolvida com auxílio de IA para esclarecimentos e validação.
+- Pontos discutidos e casos verificados durante os exercícios: percurso, paridade, inicialização de maior e menor, busca com repetições, ordenação, busca binária, operações com cidades e análise de lista numérica, incluindo o caso vazio.
