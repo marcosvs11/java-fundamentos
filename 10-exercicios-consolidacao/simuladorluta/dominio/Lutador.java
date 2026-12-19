@@ -10,6 +10,7 @@ public class Lutador {
     private int vitorias;
     private int derrotas;
     private int empates;
+    private CategoriaLutador categoriaLutador;
 
     public Lutador(String nome, String nacionalidade, int idade, double altura, double peso, int vitorias, int derrotas, int empates) {
         setNome(nome);
@@ -52,6 +53,9 @@ public class Lutador {
     }
 
     private void setNome(String nome) {
+        if (nome.isBlank()) {
+            throw new IllegalArgumentException("Digite um nome válido");
+        }
         this.nome = nome;
     }
 
@@ -60,6 +64,9 @@ public class Lutador {
     }
 
     private void setNacionalidade(String nacionalidade) {
+        if (nacionalidade.isBlank()) {
+            throw new IllegalArgumentException("Digite uma nacionalidade válida");
+        }
         this.nacionalidade = nacionalidade;
     }
 
@@ -69,7 +76,7 @@ public class Lutador {
 
     private void setIdade(int idade) {
         if (idade <= 0) {
-            throw new IllegalArgumentException("O peso deve ser maior que 0");
+            throw new IllegalArgumentException("A idade deve ser maior que 0");
         }
         if (idade < 18) {
             throw new IllegalArgumentException("O lutador precisa ser maior de idade");
@@ -96,18 +103,9 @@ public class Lutador {
         if (peso <= 0) {
             throw new IllegalArgumentException("O peso deve ser maior que 0");
         }
-        if (peso < 50 || peso > 120) {
-            setCategoria("Sem classificação");
-        } else if (peso <= 70) {
-            setCategoria("Leve");
-        } else if (peso <= 85) {
-            setCategoria("Médio");
-        } else if (peso <= 95) {
-            setCategoria("Médio-Pesado");
-        } else if (peso <= 120) {
-            setCategoria("Pesado");
-        }
-            this.peso = peso;
+        // acessa classe enum com o parametro sendo o peso do lutador e dessa forma retorna a categoria adequada para ele
+        setCategoria(CategoriaLutador.categoriaLutador(peso).getCATEGORIA());
+        this.peso = peso;
     }
 
     public String getCategoria() {
@@ -123,6 +121,9 @@ public class Lutador {
     }
 
     private void setVitorias(int vitorias) {
+        if (vitorias < 0) {
+            throw new IllegalArgumentException("O número de vitórias não pode ser menor que 0");
+        }
         this.vitorias = vitorias;
     }
 
@@ -131,6 +132,9 @@ public class Lutador {
     }
 
     private void setDerrotas(int derrotas) {
+        if (derrotas < 0) {
+            throw new IllegalArgumentException("O número de derrotas não pode ser menor que 0");
+        }
         this.derrotas = derrotas;
     }
 
@@ -139,6 +143,17 @@ public class Lutador {
     }
 
     private void setEmpates(int empates) {
+        if (empates < 0) {
+            throw new IllegalArgumentException("O número de empates não pode ser menor que 0");
+        }
         this.empates = empates;
+    }
+
+    private CategoriaLutador getCategoriaLutador() {
+        return categoriaLutador;
+    }
+
+    private void setCategoriaLutador(CategoriaLutador categoriaLutador) {
+        this.categoriaLutador = categoriaLutador;
     }
 }
