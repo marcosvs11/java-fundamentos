@@ -7,11 +7,11 @@ public class Luta {
     private Lutador desafiado;
 
     public void marcarLuta(Lutador desafiante, Lutador desafiado) {
-        if (!desafiante.equals(desafiado)) {
+        if (desafiante.equals(desafiado)) {
             System.out.println("Erro, o desafiante e o desafiado são o mesmo lutador");
             return;
         }
-        System.out.println("Abrakadraba");
+        System.out.println("Abrakadra");
     }
 
     public Lutador getDesafiante() {
