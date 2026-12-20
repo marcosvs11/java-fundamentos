@@ -1,14 +1,32 @@
 package simuladorluta.main;
 
-import simuladorluta.dominio.CategoriaLutador;
 import simuladorluta.dominio.Lutador;
 import simuladorluta.servico.Luta;
 
+import java.util.ArrayList;
+
 public class SimuladorLuta {
     static void main(String[] args) {
-        Lutador marcos = new Lutador("Marcos", "Brasil", 19, 1.72, 51, 10, 0, 2);
+        ArrayList<Lutador> lutadores = new ArrayList<>();
         Luta luta = new Luta();
-        System.out.println(marcos);
-        luta.marcarLuta(marcos, marcos);
+        lutadores.add(new Lutador(
+            "Pretty Boy", "França", 31, 1.75, 68.9, 11, 2, 1
+        ));
+        lutadores.add(new Lutador(
+            "Putscript", "Brasil", 29, 1.68, 57.8, 14, 2, 3
+        ));
+        lutadores.add(new Lutador(
+            "SnapShadow", "EUA", 35, 1.65, 80.9, 12,2,1
+        ));
+        lutadores.add(new Lutador(
+            "DeadCode", "Austrália", 28, 1.93, 81.6, 13, 0, 2
+        ));
+        lutadores.add(new Lutador(
+            "Ufcobol", "Brasil", 37, 1.70, 119.3, 5, 4, 3
+        ));
+        lutadores.add(new Lutador(
+            "Nerdaad", "EUA", 30, 1.81, 105.7, 12, 2, 4
+        ));
+        luta.marcarLuta(lutadores.get(0), lutadores.get(1), 5);
     }
 }
