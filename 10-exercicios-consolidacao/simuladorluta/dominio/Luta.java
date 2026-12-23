@@ -1,6 +1,4 @@
-package simuladorluta.servico;
-
-import simuladorluta.dominio.Lutador;
+package simuladorluta.dominio;
 
 import java.util.Random;
 
@@ -21,6 +19,9 @@ public class Luta {
         if (rounds <= 0 || rounds > 5) {
             throw new IllegalArgumentException("Erro, o número de rounds escolhido é inválido");
         }
+        if (desafiante.getCategoria().equals(CategoriaLutador.CATEGORIA_INEXISTENTE.getCATEGORIA()) || desafiado.getCategoria().equals(CategoriaLutador.CATEGORIA_INEXISTENTE.getCATEGORIA())) {
+            throw new IllegalArgumentException("Erro, lutadores com a categoria \"Inexistente\" não podem marcar luta");
+        }
         setDesafiante(desafiante);
         setDesafiado(desafiado);
         setRounds(rounds);
@@ -30,6 +31,12 @@ public class Luta {
     public void lutar() {
         if (!lutaMarcada) {
             throw new IllegalArgumentException("Erro, não foi encontrado uma luta foi marcada");
+        }
+        if (lutaRealizada) {
+            throw new IllegalArgumentException("Erro, essa luta já foi concluida");
+        }
+        if (desafiante.getCategoria().equals(CategoriaLutador.CATEGORIA_INEXISTENTE.getCATEGORIA()) || desafiado.getCategoria().equals(CategoriaLutador.CATEGORIA_INEXISTENTE.getCATEGORIA())) {
+            throw new IllegalArgumentException("Erro, lutadores com a categoria \"Inexistente\" não podem lutar");
         }
         Random sorteio = new Random();
         int roundsRestante = rounds;
@@ -50,9 +57,12 @@ public class Luta {
                     empate++;
                     break;
             }
-            diferencaPontos = abs(pontosDesafiante + pontosDesafiado);
+            diferencaPontos = abs(pontosDesafiante - pontosDesafiado);
             roundsRestante --;
-        } while (diferencaPontos < roundsRestante || roundsRestante != 0);
+            if (roundsRestante == 0) {
+               break;
+            }
+        } while (diferencaPontos < roundsRestante);
         if (pontosDesafiante > pontosDesafiado) {
             vencedor = this.desafiante;
             desafiante.ganharLuta();
@@ -66,7 +76,7 @@ public class Luta {
             desafiante.empatarLuta();
             desafiado.empatarLuta();
         }
-        setLutaRealizada(true);
+            setLutaRealizada(true);
     }
 
     public Lutador getDesafiante() {

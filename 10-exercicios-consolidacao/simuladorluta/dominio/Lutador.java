@@ -10,7 +10,6 @@ public class Lutador {
     private int vitorias;
     private int derrotas;
     private int empates;
-    private CategoriaLutador categoriaLutador;
 
     public Lutador(String nome, String nacionalidade, int idade, double altura, double peso, int vitorias, int derrotas, int empates) {
         setNome(nome);
@@ -147,13 +146,5 @@ public class Lutador {
             throw new IllegalArgumentException("O número de empates não pode ser menor que 0");
         }
         this.empates = empates;
-    }
-
-    private CategoriaLutador getCategoriaLutador() {
-        return categoriaLutador;
-    }
-
-    private void setCategoriaLutador(CategoriaLutador categoriaLutador) {
-        this.categoriaLutador = categoriaLutador;
     }
 }

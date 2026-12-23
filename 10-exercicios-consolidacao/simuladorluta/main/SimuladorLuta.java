@@ -1,10 +1,8 @@
 package simuladorluta.main;
 
 import simuladorluta.dominio.Lutador;
-import simuladorluta.servico.Luta;
-import simuladorluta.servico.Menu;
+import simuladorluta.dominio.Luta;
 
-import java.sql.SQLOutput;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -55,5 +53,6 @@ public class SimuladorLuta {
             return;
         }
         System.out.println("Vencedor: " + luta.getVencedor().getNome());
+        luta.lutar();
     }
 }

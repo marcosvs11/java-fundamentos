@@ -1,4 +1,4 @@
-package simuladorluta.servico;
+package simuladorluta.main;
 
 import simuladorluta.dominio.Lutador;
 
