@@ -16,12 +16,10 @@ public class Luta {
 
     public void marcarLuta(Lutador desafiante, Lutador desafiado, int rounds) {
         if (desafiante.equals(desafiado) || !desafiante.getCategoria().equals(desafiado.getCategoria())) {
-            System.out.println("Erro, o desafiante e o desafiado escolhidos não podem lutar um contra o outro");
-            return;
+            throw new IllegalArgumentException("Erro, o desafiante e o desafiado escolhidos não podem lutar um contra o outro");
         }
         if (rounds <= 0 || rounds > 5) {
-            System.out.println("Erro, o número de rounds escolhido é inválido");
-            return;
+            throw new IllegalArgumentException("Erro, o número de rounds escolhido é inválido");
         }
         setDesafiante(desafiante);
         setDesafiado(desafiado);
@@ -31,8 +29,7 @@ public class Luta {
     }
     public void lutar() {
         if (!lutaMarcada) {
-            System.out.println("Erro, não foi encontrado uma luta foi marcada");
-            return;
+            throw new IllegalArgumentException("Erro, não foi encontrado uma luta foi marcada");
         }
         Random sorteio = new Random();
         int roundsRestante = rounds;
@@ -45,26 +42,29 @@ public class Luta {
             switch (resultadoNumerico) {
                 case 0:
                     pontosDesafiante++;
-                    desafiante.ganharLuta();
-                    desafiado.perderLuta();
+                    break;
                 case 1:
                     pontosDesafiado++;
-                    desafiado.ganharLuta();
-                    desafiante.perderLuta();
+                    break;
                 case 2:
                     empate++;
-                    desafiado.empatarLuta();
-                    desafiante.empatarLuta();
+                    break;
             }
             diferencaPontos = abs(pontosDesafiante + pontosDesafiado);
             roundsRestante --;
-        } while (diferencaPontos > roundsRestante || roundsRestante == 0);
+        } while (diferencaPontos < roundsRestante || roundsRestante != 0);
         if (pontosDesafiante > pontosDesafiado) {
             vencedor = this.desafiante;
+            desafiante.ganharLuta();
+            desafiado.perderLuta();
         } else if (pontosDesafiado > pontosDesafiante) {
             vencedor = this.desafiado;
+            desafiado.ganharLuta();
+            desafiante.perderLuta();
         } else {
             vencedor = null;
+            desafiante.empatarLuta();
+            desafiado.empatarLuta();
         }
         setLutaRealizada(true);
     }
@@ -89,7 +89,7 @@ public class Luta {
         return vencedor;
     }
 
-    public void setVencedor(Lutador vencedor) {
+    private void setVencedor(Lutador vencedor) {
         this.vencedor = vencedor;
     }
 
