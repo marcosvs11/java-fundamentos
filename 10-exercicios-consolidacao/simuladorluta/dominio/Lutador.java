@@ -40,9 +40,11 @@ public class Lutador {
     public void ganharLuta() {
         setVitorias(this.vitorias + 1);
     }
+
     public void empatarLuta() {
         setEmpates(this.empates + 1);
     }
+
     public void perderLuta() {
         setDerrotas(this.derrotas + 1);
     }

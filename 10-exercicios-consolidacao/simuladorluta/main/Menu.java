@@ -12,5 +12,10 @@ public class Menu {
             i++;
         }
     }
+    public void validarOpcaoMenu(int opcao, ArrayList<Lutador> lutadores) {
+        if (opcao > lutadores.size() || opcao <= 0) {
+            throw new IllegalArgumentException("Erro, opção inválida");
 
+        }
+    }
 }

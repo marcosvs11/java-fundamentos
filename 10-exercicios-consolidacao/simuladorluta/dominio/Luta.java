@@ -1,5 +1,7 @@
 package simuladorluta.dominio;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 import static java.lang.Math.abs;
@@ -7,10 +9,11 @@ import static java.lang.Math.abs;
 public class Luta {
     private Lutador desafiante;
     private Lutador desafiado;
-    private Lutador vencedor;
+    private String resultado;
     private int rounds;
     private boolean lutaMarcada = false;
     private boolean lutaRealizada = false;
+    private List<String> historico = new ArrayList<>();
 
     public void marcarLuta(Lutador desafiante, Lutador desafiado, int rounds) {
         if (desafiante.equals(desafiado) || !desafiante.getCategoria().equals(desafiado.getCategoria())) {
@@ -39,43 +42,51 @@ public class Luta {
             throw new IllegalArgumentException("Erro, lutadores com a categoria \"Inexistente\" não podem lutar");
         }
         Random sorteio = new Random();
+        int roundAtual = 1;
         int roundsRestante = rounds;
         int pontosDesafiante = 0;
         int pontosDesafiado = 0;
         int empate = 0;
         int diferencaPontos = 0;
+        String lutadorRoundVencedor = "";
         do {
             int resultadoNumerico = sorteio.nextInt(3);
             switch (resultadoNumerico) {
                 case 0:
                     pontosDesafiante++;
+                    lutadorRoundVencedor = getDesafiante().getNome();
                     break;
                 case 1:
                     pontosDesafiado++;
+                    lutadorRoundVencedor = getDesafiado().getNome();
                     break;
                 case 2:
                     empate++;
+                    lutadorRoundVencedor = "Empate";
                     break;
             }
             diferencaPontos = abs(pontosDesafiante - pontosDesafiado);
             roundsRestante --;
+            historico.add("Round " + roundAtual + " -> Resultado Parcial: " + lutadorRoundVencedor);
+            roundAtual++;
             if (roundsRestante == 0) {
-               break;
+                break;
             }
-        } while (diferencaPontos < roundsRestante);
+        } while (diferencaPontos <= roundsRestante);
         if (pontosDesafiante > pontosDesafiado) {
-            vencedor = this.desafiante;
+            setResultado(this.desafiante.getNome() + " (CAMPEÃO)");
             desafiante.ganharLuta();
             desafiado.perderLuta();
         } else if (pontosDesafiado > pontosDesafiante) {
-            vencedor = this.desafiado;
+            setResultado(this.desafiado.getNome() + " (CAMPEÃO)");
             desafiado.ganharLuta();
             desafiante.perderLuta();
         } else {
-            vencedor = null;
+            resultado = "Empate";
             desafiante.empatarLuta();
             desafiado.empatarLuta();
         }
+        historico.add("Placar -> " + pontosDesafiante + " x " + pontosDesafiado + "\nResultado Final: " + getResultado());
             setLutaRealizada(true);
     }
 
@@ -95,12 +106,12 @@ public class Luta {
         this.desafiado = desafiado;
     }
 
-    public Lutador getVencedor() {
-        return vencedor;
+    public String getResultado() {
+        return resultado;
     }
 
-    private void setVencedor(Lutador vencedor) {
-        this.vencedor = vencedor;
+    private void setResultado(String resultado) {
+        this.resultado = resultado;
     }
 
     public int getRounds() {
@@ -126,4 +137,13 @@ public class Luta {
     private void setLutaRealizada(boolean lutaRealizada) {
         this.lutaRealizada = lutaRealizada;
     }
+
+    public List<String> getHistorico() {
+        return List.copyOf(historico);
+    }
+
+    private void setHistorico(List<String> historico) {
+        this.historico = historico;
+    }
 }
+

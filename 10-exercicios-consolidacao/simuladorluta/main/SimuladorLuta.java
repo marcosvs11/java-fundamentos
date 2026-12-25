@@ -12,6 +12,7 @@ public class SimuladorLuta {
         ArrayList<Lutador> lutadores = new ArrayList<>();
         Luta luta = new Luta();
         Menu menu = new Menu();
+
         lutadores.add(new Lutador(
             "Pretty Boy", "França", 31, 1.75, 68.9, 11, 2, 1
         ));
@@ -30,29 +31,35 @@ public class SimuladorLuta {
         lutadores.add(new Lutador(
             "Nerdaad", "EUA", 30, 1.81, 105.7, 12, 2, 4
         ));
+
         System.out.println("==========================");
         System.out.println("        DESAFIANTE");
         System.out.println("==========================");
         menu.mostrarMenu(lutadores);
+
         System.out.print("Escolha o seu desafiante: ");
         int desafiante = teclado.nextInt();
+        menu.validarOpcaoMenu(desafiante, lutadores);
+
         System.out.println("==========================");
         System.out.println("        DESAFIADO");
         System.out.println("==========================");
         menu.mostrarMenu(lutadores);
+
         System.out.print("Escolha o seu desafiado: ");
         int desafiado = teclado.nextInt();
+        menu.validarOpcaoMenu(desafiado, lutadores);
+
         System.out.println("==========================");
         // luta.lutar(); -> não vai funcionar, pois nenhuma luta foi marcada
         luta.marcarLuta(lutadores.get(desafiante - 1), lutadores.get(desafiado - 1), 5);
         System.out.println("Luta marcada com sucesso!");
+
         System.out.println("Iniciando luta...");
         luta.lutar();
-        if (luta.getVencedor() == null) {
-            System.out.println("Esta luta não ganhador e sim um empate técnico!");
-            return;
+
+        for (String historico : luta.getHistorico()) {
+            System.out.println(historico);
         }
-        System.out.println("Vencedor: " + luta.getVencedor().getNome());
-        luta.lutar();
     }
 }
