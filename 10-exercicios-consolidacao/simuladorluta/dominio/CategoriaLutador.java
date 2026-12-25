@@ -7,9 +7,9 @@ public enum CategoriaLutador {
     CATEGORIA_MEDIO_PESADO(86, 96, "Médio-Pesado"),
     CATEGORIA_PESADO(96, Integer.MAX_VALUE, "Pesado");
 
-    final int PESO_MINIMO;
-    final int PESO_MAXIMO;
-    final String CATEGORIA;
+    private final int PESO_MINIMO;
+    private final int PESO_MAXIMO;
+    private final String CATEGORIA;
 
     CategoriaLutador(int PESO_MINIMO, int PESO_MAXIMO, String CATEGORIA) {
         this.PESO_MINIMO = PESO_MINIMO;

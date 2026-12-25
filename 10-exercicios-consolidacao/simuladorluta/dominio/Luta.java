@@ -87,7 +87,7 @@ public class Luta {
             desafiado.empatarLuta();
         }
         historico.add("Placar -> " + pontosDesafiante + " x " + pontosDesafiado + "\nResultado Final: " + getResultado());
-            setLutaRealizada(true);
+        setLutaRealizada(true);
     }
 
     public Lutador getDesafiante() {
@@ -140,10 +140,6 @@ public class Luta {
 
     public List<String> getHistorico() {
         return List.copyOf(historico);
-    }
-
-    private void setHistorico(List<String> historico) {
-        this.historico = historico;
     }
 }
 
